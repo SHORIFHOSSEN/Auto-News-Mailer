@@ -1,4 +1,6 @@
 import requests
+from send_email import send_email
+
 api_key = "05b52a4101c14c1c9334425078342766"
 url = ("https://newsapi.org/v2/everything?q=tesla&"
        "from=2025-08-24&sortBy=publishedAt&apiKey="
@@ -10,6 +12,10 @@ request = requests.get(url)
 content = request.json()
 
 #Access the article titles adn description
+body = ''
 for article in content["articles"]:
-    print(article["author"])
-    print(article["description"])
+    if article['title'] is not None:
+         body = body + article['title'] + '\n' +article['description'] + 2 *'\n'
+
+
+send_email(body)
